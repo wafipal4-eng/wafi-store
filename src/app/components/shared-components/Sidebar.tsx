@@ -99,7 +99,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                 <li key={category.id}>
                   <Link
                     href={`/Products?category=${category.id}` as any}
-                    className="flex items-center px-3 py-2 rounded-xl text-sm hover:bg-gray-100 transition-colors duration-200"
+                    className="flex items-center px-3 py-2 rounded-xl text-sm break-words whitespace-normal origin-left rtl:origin-right transition-all duration-200 hover:bg-gray-100 hover:scale-105 hover:font-semibold active:scale-95"
                     onClick={handleCloseDrawer}
                   >
                     {getCategoryName(category, locale)}

@@ -102,7 +102,6 @@ const CartItem: React.FC<CartItemProps> = ({ product }) => {
 
     const priceModifier = matchedVariant?.price_modifier ?? 0;
     const basePrice = product.base_price ?? product.price;
-    console.log(`Base price: ${basePrice}, Modifier: ${priceModifier}, Final: ${basePrice + priceModifier}`);
     return basePrice + priceModifier;
   };
 

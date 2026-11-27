@@ -68,6 +68,11 @@ const Page = () => {
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(12);
+  const activePillRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    activePillRef.current?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }, [selectedCategory, loading]);
 
   const hasActiveFilters = useMemo(
     () => Boolean(searchQuery || selectedCategory !== null),
@@ -76,7 +81,7 @@ const Page = () => {
 
   const pushParams = (params: URLSearchParams) => {
     const qs = params.toString();
-    router.push(qs ? `${pathname}?${qs}` : pathname);
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
 
   const clearSearchOnly = () => {
@@ -100,20 +105,21 @@ const Page = () => {
     setVisibleCount(12); // reset visible count on category change
   };
 
-  const pillClass = useCallback(
-    (isActive: boolean) =>
-      `px-4 py-1 rounded-full text-sm font-medium border shadow-sm transition duration-200 ${isActive ? 'text-white' : 'text-gray-800 hover:bg-gray-100'
-      }`,
-    []
-  );
-
-  const CategoryPill = ({ id, label }: { id: string | null; label: string }) => {
+  // Compact pill; on hover it grows slightly and expands to show the FULL category name.
+  const renderPill = (id: string | null, label: string) => {
     const isActive = selectedCategory === id;
     return (
       <button
+        key={id ?? 'all'}
+        type="button"
+        ref={isActive ? activePillRef : undefined}
         onClick={() => handleCategorySelect(id)}
-        className={pillClass(isActive)}
-        style={isActive ? { backgroundColor: main_color } : {}}
+        title={label}
+        aria-current={isActive ? 'true' : undefined}
+        className={`shrink-0 truncate max-w-[9rem] hover:max-w-[22rem] focus-visible:max-w-[22rem] px-4 py-1.5 rounded-full text-sm font-medium border shadow-sm origin-center
+          transition-all duration-300 ease-out hover:scale-110 hover:shadow-md hover:z-10 focus-visible:scale-110 active:scale-95
+          ${isActive ? 'text-white' : 'text-gray-800 bg-white hover:bg-gray-100'}`}
+        style={isActive ? { backgroundColor: main_color, borderColor: main_color } : {}}
       >
         {label}
       </button>
@@ -257,11 +263,9 @@ const Page = () => {
     <SubscriptionGuard>
       <section className="px-4 py-8 max-w-7xl mx-auto">
         {/* Top bar: Category pills + Clear-all when active */}
-        <div className="flex items-center gap-2 mb-6 overflow-x-auto p-2 scrollbar-hide whitespace-nowrap">
-          <CategoryPill id={null} label={t('all')} />
-          {categories.map((cat) => (
-            <CategoryPill key={cat.id} id={cat.id.toString()} label={getCategoryName(cat, locale)} />
-          ))}
+        <div className="sticky top-0 z-20 -mx-4 px-4 mb-6 bg-white/90 backdrop-blur border-b border-gray-100 flex items-center gap-2 py-3 overflow-x-auto md:overflow-visible md:flex-wrap scrollbar-hide">
+          {renderPill(null, t('all'))}
+          {categories.map((cat) => renderPill(cat.id.toString(), getCategoryName(cat, locale)))}
 
           {hasActiveFilters && (
             <button

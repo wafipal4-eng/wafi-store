@@ -341,7 +341,7 @@
     "revenueLast30Days": "Revenue (30d)",
     "revenueLast7Days": "Revenue (7d)",
     "outOfStock": "Out of Stock",
-    "lowStock": "Low Stock (≤5)",
+    "lowStock": "Low Stock",
     "ordersLast30Days": "Orders (Last 30 Days)",
     "revenueLast30DaysChart": "Revenue (Last 30 Days)",
     "orderStatusBreakdown": "Order Status Breakdown",
@@ -358,7 +358,6 @@
     "orderId": "Order ID",
     "id": "ID",
     "date": "Date",
-    "total": "Total",
     "status": "Status",
     "statusPending": "Pending",
     "statusShipped": "Shipped",
@@ -380,9 +379,7 @@
     "recentLogs": "Recent Logs",
     "quickActions": "Quick Actions",
     "unknownCustomer": "Unknown",
-    "lowStock": "Low Stock",
     "lowStockSubtitle": "Products needing restocking",
-    "outOfStock": "Out of Stock",
     "unitsLeft": "{count} left",
     "allStocked": "All products well-stocked",
     "orderStatus": "Order Status",
@@ -548,7 +545,7 @@
     "name": "Product Name",
     "secondaryName": "الاسم الثانوي",
     "secondaryNamePlaceholder": "اسم المنتج بالإنجليزية/العبرية",
-    "description": "الوصف",
+    "description": "Description",
     "secondaryDescription": "الوصف الثانوي",
     "secondaryDescriptionPlaceholder": "תיאור המוצר באנגלית/עברית",
     "categorySecondaryName": "שם קטגוריה משני",
@@ -560,7 +557,6 @@
     "tagPlaceholder": "Add values and press enter",
     "attributeName": "Attribute name (e.g. Color, Size)",
     "add": "Add",
-    "description": "Description",
     "category": "Category",
     "selectCategory": "Select category",
     "images": "Product Images",
@@ -659,6 +655,11 @@
       "body": "Are you sure you want to delete this discount code? This action cannot be undone.",
       "cancel": "Cancel",
       "delete": "Delete"
+    },
+    "feature": {
+      "title": "Enable discount codes",
+      "on": "Feature is ON: customers see the code field in the cart.",
+      "off": "Feature is OFF: the code field is hidden and no code is accepted."
     }
   },
   "ProductStats": {

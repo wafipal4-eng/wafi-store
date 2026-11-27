@@ -159,60 +159,18 @@ export default function OrderLookup() {
         const last9Digits = cleaned.slice(-9)
 
         try {
-            // 1. Fetch orders matching last 9 digits of phone number
-            const { data: ordersData, error: ordersError } = await supabase
-                .from("orders")
-                .select("*")
-                .eq("store_id", store_id)
-                .or(`phone_number_1.like.%${last9Digits},phone_number_2.like.%${last9Digits}`)
-                .order("created_at", { ascending: false })
+            const { data: ordersWithProducts, error: ordersError } = await supabase.rpc("lookup_orders", {
+                p_store_id: store_id,
+                p_phone: last9Digits,
+            })
 
             if (ordersError) {
-                console.error("Order fetch error:", ordersError)
                 setError(t("form.fetchError"))
                 setOrders([])
                 return
             }
 
-            console.log("Fetched Orders:", ordersData)
-
-            const orderIds = (ordersData || []).map((order) => order.id)
-
-            if (orderIds.length === 0) {
-                setOrders([])
-                return
-            }
-
-            // 2. Fetch order products with product info
-            const { data: orderProducts, error: productError } = await supabase
-                .from("order_product")
-                .select(`order_id,
-                            amount,
-                            product:product_id (
-                                id,
-                                name,
-                                main_image      
-                            )
-                            `)
-                .in("order_id", orderIds)
-
-            if (productError) {
-                console.error("Order Product fetch error:", productError)
-                setOrders(ordersData || [])
-                return
-            }
-
-            console.log("Fetched Order Products:", orderProducts)
-
-            // 3. Merge order products into matching orders
-            const ordersWithProducts = (ordersData || []).map((order) => ({
-                ...order,
-                products: orderProducts?.filter((op) => op.order_id === order.id) || [],
-            }))
-
-            console.log("Final Orders with Products:", ordersWithProducts)
-
-            setOrders(ordersWithProducts)
+            setOrders(ordersWithProducts || [])
         } catch (err) {
             console.error("Unexpected error:", err)
             setError(t("form.unexpectedError"))

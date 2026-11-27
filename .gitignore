@@ -8,3 +8,10 @@ dist/
 .DS_Store
 *.log
 .vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# keep the template
+!.env.example

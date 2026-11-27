@@ -100,17 +100,16 @@ export default function HeroCarousel() {
 
     if (isLeftSwipe) {
       // In RTL, swiping left goes to the previous slide (next in visual order)
-      isRTL ? prevSlide() : nextSlide();
+      if (isRTL) prevSlide(); else nextSlide();
     }
     if (isRightSwipe) {
       // In RTL, swiping right goes to the next slide (previous in visual order)
-      isRTL ? nextSlide() : prevSlide();
+      if (isRTL) nextSlide(); else prevSlide();
     }
   };
 
   useEffect(() => {
     if (images.length > 0) {
-      console.log("✅ Hero images loaded:", images);
     }
   }, [images]);
 

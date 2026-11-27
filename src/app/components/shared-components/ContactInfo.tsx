@@ -8,11 +8,9 @@ import {
   store_id,
   main_color,
   supabase,
-  whatsappTwilio, // owner number in +E164 (no "whatsapp:")
   copyright_text,
   whatsapp, // whatsapp link for customer redirect
 } from "@/app/lib/constants";
-import { decrementQuantityAfterOrder } from "@/app/lib/productHelper";
 
 interface OrderOption {
   product_id: number;
@@ -74,12 +72,10 @@ const buildOrderSummaryLine = (items: OrderOption[]) =>
 
 // Send the approved WhatsApp template through the server-side Twilio route.
 const sendWhatsAppDynamic = async ({
-  recipients,
   phone,
   name,
   details,
 }: {
-  recipients: string[]; // +E164 numbers, no "whatsapp:"
   phone: string;        // {{1}}
   name: string;         // {{2}}
   details: string;      // {{3}} single-line
@@ -92,7 +88,6 @@ const sendWhatsAppDynamic = async ({
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      recipients: recipients.filter(Boolean),
       variables: { "1": v1, "2": v2, "3": v3 },
     }),
   });
@@ -167,69 +162,38 @@ const ContactInfo: React.FC<ContactInfoProps> = ({
       }
 
       const customer_name = `${firstName} ${lastName}`.trim();
-      const roundedTotal = Number(total_price.toFixed(2));
-      const roundedFinal = Number((final_price ?? total_price).toFixed(2));
 
-      // 1) Create Order
-      const { data: order, error: orderError } = await supabase
-        .from("orders")
-        .insert([
-          {
-            store_id,
-            customer_name,
-            city,
-            address,
-            phone_number_1: phoneNumber1,
-            phone_number_2: phoneNumber2 || null,
-            notes,
-            total_price: roundedTotal,
-            final_price: roundedFinal,
-            coupon: coupon || null,
-          },
-        ])
-        .select()
-        .single();
+      // Order is created ATOMICALLY on the server (Postgres function):
+      // prices, shipping, coupon and stock are recalculated there, never trusted from here.
+      const { data: created, error: orderError } = await supabase.rpc("create_order", {
+        p_store_id: store_id,
+        p_customer_name: customer_name,
+        p_city: city,
+        p_address: address,
+        p_phone1: phoneNumber1,
+        p_phone2: phoneNumber2 || null,
+        p_notes: notes || null,
+        p_coupon: coupon || null,
+        p_items: options.map((opt) => ({
+          product_id: opt.product_id,
+          quantity: opt.quantity,
+          attributes: opt.selectedAttributes,
+        })),
+      });
       if (orderError) throw orderError;
-      const order_id = order.id;
 
-      // 2) Attach products
-      const orderProducts = options.map((opt) => ({
-        order_id,
-        product_id: opt.product_id,
-        options: opt.selectedAttributes,
-        amount: opt.quantity,
-      }));
-      const { error: opError } = await supabase
-        .from("order_product")
-        .insert(orderProducts);
-      if (opError) throw opError;
-
-      // 3) Decrement stock per variant
-      for (const opt of options) {
-        await decrementQuantityAfterOrder(
-          opt.product_id,
-          opt.selectedAttributes,
-          opt.quantity
-        );
-      }
+      const roundedTotal = Number(created.total_price);
+      const roundedFinal = Number(created.final_price);
 
       // 4) Notify the store owner through Twilio's approved WhatsApp template.
       try {
         const details = buildOrderSummaryLine(options); // SINGLE LINE
 
-        const recipients = [
-          ...(whatsappTwilio ? [whatsappTwilio] : []), // owner
-          // phoneNumber1, // customer (validated E.164)
-        ];
-
-        if (recipients.length) {
-          await sendWhatsAppDynamic({
-            recipients,
-            phone: phoneNumber1, // {{1}}
-            name: customer_name, // {{2}}
-            details, // {{3}}
-          });
-        }
+        await sendWhatsAppDynamic({
+          phone: phoneNumber1, // {{1}}
+          name: customer_name, // {{2}}
+          details, // {{3}}
+        });
       } catch (werr) {
         console.error("WhatsApp send failed:", werr);
         // Keep order successful even if WhatsApp fails
@@ -253,8 +217,15 @@ const ContactInfo: React.FC<ContactInfoProps> = ({
       setFormData(initialForm);
       if (isCart) localStorage.removeItem("cart");
     } catch (err) {
-      console.error("Order failed:", err);
-      toast.error(t("orderFailed", { default: "Failed to place order." }));
+      const msg = String((err as { message?: string })?.message || "");
+      console.error("Order failed:", msg);
+      if (msg.includes("out_of_stock")) {
+        toast.error(t("orderFailed", { default: "Some items are no longer available." }));
+      } else if (msg.includes("coupon_")) {
+        toast.error(t("orderFailed", { default: "The discount code is no longer valid." }));
+      } else {
+        toast.error(t("orderFailed", { default: "Failed to place order." }));
+      }
     } finally {
       setSubmitting(false);
       lockRef.current = false;

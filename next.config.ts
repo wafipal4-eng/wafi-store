@@ -5,7 +5,7 @@ import { NextConfig } from 'next';
 
 const baseConfig: NextConfig = {
   eslint: {
-    ignoreDuringBuilds: true,
+    ignoreDuringBuilds: false,
   },
   images: {
     remotePatterns: [

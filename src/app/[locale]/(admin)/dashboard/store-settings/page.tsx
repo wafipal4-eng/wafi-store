@@ -160,7 +160,6 @@ export default function StoreSettingsPage() {
   };
 
   const handleSave = async () => {
-    console.log('🚀 Attempting to save images...', { store_id, images });
     setSaving(true);
     try {
       const { error } = await supabase
@@ -185,10 +184,8 @@ export default function StoreSettingsPage() {
         .eq('id', store_id)
         .single();
       
-      console.log('🔍 Verification after save:', verifyData);
       
       toast.success(t('successMessage'));
-      console.log('✅ Save successful and verified!');
     } catch (err) {
       console.error('Error updating store settings:', err);
       toast.error(t('errorMessage'));
