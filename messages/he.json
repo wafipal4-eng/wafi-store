@@ -178,7 +178,8 @@
     "orders": "הזמנות",
     "products": "מוצרים",
     "categories": "קטגוריות",
-    "productStats": "סטטיסטיקות מוצרים"
+    "productStats": "סטטיסטיקות מוצרים",
+    "changePassword": "שינוי סיסמה"
   },
   "topProducts": {
     "product1": "שעון חכם",
@@ -435,5 +436,27 @@
     "error": "נכשל בטעינת הנתונים",
     "units": "{count} יחידות",
     "noProducts": "אין מוצרים"
+  },
+  "ChangePassword": {
+    "title": "שינוי סיסמה",
+    "subtitle": "עדכון הסיסמה של חשבון לוח הבקרה",
+    "current": "סיסמה נוכחית",
+    "new": "סיסמה חדשה",
+    "confirm": "אימות סיסמה חדשה",
+    "show": "הצג סיסמה",
+    "hide": "הסתר סיסמה",
+    "ruleLength": "לפחות {min} תווים",
+    "ruleMix": "מכילה אותיות ומספרים",
+    "ruleMatch": "האימות תואם",
+    "ruleDifferent": "שונה מהסיסמה הנוכחית",
+    "signOutOthers": "התנתק מכל המכשירים האחרים",
+    "submit": "שמור סיסמה חדשה",
+    "saving": "שומר...",
+    "success": "הסיסמה שונתה בהצלחה",
+    "errorCurrent": "הסיסמה הנוכחית שגויה",
+    "errorSame": "הסיסמה החדשה חייבת להיות שונה מהנוכחית",
+    "errorWeak": "הסיסמה חלשה מדי",
+    "errorSession": "פג תוקף ההתחברות, התחבר מחדש",
+    "errorGeneric": "אירעה שגיאה, נסה שוב"
   }
 }

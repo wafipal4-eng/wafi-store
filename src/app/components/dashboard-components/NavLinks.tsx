@@ -13,6 +13,7 @@ import {
   MessageCircle,
   BarChart3,
   Settings,
+  KeyRound,
 } from 'lucide-react';
 
 export default function NavLinks({ onLinkClick }: { onLinkClick?: () => void }) {
@@ -31,6 +32,7 @@ export default function NavLinks({ onLinkClick }: { onLinkClick?: () => void }) 
     { name: tt('categories', 'Categories'), key: 'categories', href: '/dashboard/admin-categories', icon: Shapes },
     { name: tt('coupones', 'Coupones'), key: 'coupones', href: '/dashboard/admin-coupones', icon: TicketPercent },
     { name: tt('cities', 'Cities Management'), key: 'cities', href: '/dashboard/admin-cities', icon: ReceiptText },
+    { name: tt('changePassword', 'Change Password'), key: 'changePassword', href: '/dashboard/change-password', icon: KeyRound },
 
 
   ];

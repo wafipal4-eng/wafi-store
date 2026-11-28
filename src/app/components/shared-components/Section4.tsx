@@ -35,7 +35,7 @@ export function CategoryButton({ src, title, onClick }: CategoryButtonProps) {
         width: '100%',
         aspectRatio: '1/1',
         padding: '8px 4px 10px',
-        background: '#F5F0EB',
+        background: 'var(--wafi-tile, #F5F0EB)',
         border: 'none',
         borderRadius: '32px',
         cursor: 'pointer',
