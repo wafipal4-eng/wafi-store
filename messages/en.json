@@ -268,7 +268,8 @@
     "coupones": "Coupons",
     "productStats": "Product Statistics",
     "storeSettings": "Store Settings",
-    "cities": "Cities Management"
+    "cities": "Cities Management",
+    "changePassword": "Change Password"
   },
   "CitiesManagement": {
     "title": "Cities & Shipping",
@@ -681,5 +682,27 @@
   "TopBanner": {
     "message": "Special Offer: Get 20% OFF on your first order!",
     "shopNow": "Shop Now"
+  },
+  "ChangePassword": {
+    "title": "Change password",
+    "subtitle": "Update the password for your dashboard account",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "show": "Show password",
+    "hide": "Hide password",
+    "ruleLength": "At least {min} characters",
+    "ruleMix": "Contains letters and numbers",
+    "ruleMatch": "Confirmation matches",
+    "ruleDifferent": "Different from the current password",
+    "signOutOthers": "Sign out of all other devices",
+    "submit": "Save new password",
+    "saving": "Saving...",
+    "success": "Password changed successfully",
+    "errorCurrent": "Current password is incorrect",
+    "errorSame": "The new password must be different from the current one",
+    "errorWeak": "Password is too weak, try a longer, stronger one",
+    "errorSession": "Your session expired, please sign in again",
+    "errorGeneric": "Something went wrong, please try again"
   }
 }

@@ -8,6 +8,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import SearchComponent from '@/app/components/shared-components/SearchComponent';
 import { main_color, navbarLogo } from '@/app/lib/constants';
+import ThemeToggle from '@/app/components/shared-components/ThemeToggle';
 
 const Navbar: React.FC<{ children?: React.ReactNode }> = () => {
     const t = useTranslations('Navbar');
@@ -72,6 +73,8 @@ const Navbar: React.FC<{ children?: React.ReactNode }> = () => {
 
             {/* Right: Locale Switch & Search */}
             <div className="flex items-center gap-2 relative">
+                <ThemeToggle className="wafi-theme-toggle--sm" />
+
                 <button
                     className="text-white rounded-full p-2 flex items-center gap-1 hover:opacity-90"
                 >

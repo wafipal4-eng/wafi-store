@@ -2,6 +2,7 @@ import '@/app/globals.css';
 import { ReactNode } from 'react';
 import { favicon, main_color } from '@/app/lib/constants';
 import { Toaster } from "sonner";
+import { themeInitScript } from '@/app/lib/theme';
 
 export default async function LocaleLayout({
   children,
@@ -14,7 +15,7 @@ export default async function LocaleLayout({
   const isArabic = locale === 'ar';
 
   return (
-    <html lang={isArabic ? 'ar' : 'en'} dir={isArabic ? 'rtl' : 'ltr'}>
+    <html lang={isArabic ? 'ar' : 'en'} dir={isArabic ? 'rtl' : 'ltr'} data-theme="light" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
 
@@ -28,6 +29,8 @@ export default async function LocaleLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
 
+        {/* Apply the saved light/dark theme before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
 
       <body>
