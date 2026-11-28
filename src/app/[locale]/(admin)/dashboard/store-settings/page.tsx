@@ -18,6 +18,7 @@ import { Loader2, Upload, Trash2, Image as ImageIcon, Link as LinkIcon, Type } f
 import { cdn } from '@/lib/cdn';
 import { fetchCategories } from '@/app/lib/productService';
 import { Category } from '@/app/lib/interfaces';
+import { safeStorageName } from '@/lib/utils';
 
 interface HeroImage {
   path: string;
@@ -111,7 +112,7 @@ export default function StoreSettingsPage() {
   }, [supabase, t]);
 
   const uploadImage = async (file: File): Promise<string> => {
-    const safeName = file.name.replace(/\s+/g, '_');
+    const safeName = safeStorageName(file.name);
     const filePath = `${store_id}/hero/${Date.now()}_${safeName}`;
 
     const { error } = await supabase.storage.from(BUCKET).upload(filePath, file, {
@@ -160,7 +161,6 @@ export default function StoreSettingsPage() {
   };
 
   const handleSave = async () => {
-    console.log('🚀 Attempting to save images...', { store_id, images });
     setSaving(true);
     try {
       const { error } = await supabase
@@ -185,10 +185,8 @@ export default function StoreSettingsPage() {
         .eq('id', store_id)
         .single();
       
-      console.log('🔍 Verification after save:', verifyData);
       
       toast.success(t('successMessage'));
-      console.log('✅ Save successful and verified!');
     } catch (err) {
       console.error('Error updating store settings:', err);
       toast.error(t('errorMessage'));
@@ -206,16 +204,19 @@ export default function StoreSettingsPage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 p-4">
+    <div className="max-w-5xl mx-auto space-y-6 p-4 pb-28 sm:pb-4">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">{t('title')}</h1>
           <p className="text-muted-foreground mt-2">{t('subtitle')}</p>
         </div>
-        <Button onClick={handleSave} disabled={saving || uploading} className="rounded-xl px-8 h-11 bg-indigo-600 hover:bg-indigo-700">
-          {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-          {saving ? t('saving') : t('saveChanges')}
-        </Button>
+        {/* Mobile: pinned to the bottom so it never scrolls out of reach; desktop: inline */}
+        <div className="fixed bottom-0 inset-x-0 z-40 border-t bg-white p-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] sm:static sm:z-auto sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
+          <Button onClick={handleSave} disabled={saving || uploading} className="w-full sm:w-auto rounded-xl px-8 h-11 bg-indigo-600 hover:bg-indigo-700">
+            {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+            {saving ? t('saving') : t('saveChanges')}
+          </Button>
+        </div>
       </div>
 
       <Card className="border-none shadow-md overflow-hidden bg-white/50 backdrop-blur-sm rounded-3xl">

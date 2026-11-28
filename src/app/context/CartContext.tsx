@@ -27,6 +27,7 @@ interface CartContextProps {
   addToCart: (item: Omit<CartItem, 'addedAt'>) => void;
   updateItem: (addedAt: number, changes: Partial<CartItem>) => void;
   removeFromCart: (addedAt: number) => void;
+  clearCart: () => void;
 }
 
 const CartContext = createContext<CartContextProps | undefined>(undefined);
@@ -67,6 +68,8 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     );
   };
 
+  const clearCart = () => setCart([]);
+
   // Remove item
   const removeFromCart = (addedAt: number) => {
     setCart((prev) => prev.filter((item) => item.addedAt !== addedAt));
@@ -81,6 +84,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         addToCart,
         updateItem,
         removeFromCart,
+        clearCart,
       }}
     >
       {children}

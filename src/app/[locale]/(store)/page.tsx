@@ -7,7 +7,6 @@ import { useLocale } from 'next-intl';
 import { main_color, secondary_color, supabase, marquee_text } from '@/app/lib/constants';
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp } from 'lucide-react';
-// import Section2 from '@/app/components/shared-components/Section2';
 import Section3 from '@/app/components/shared-components/Section3';
 import Section4 from '@/app/components/shared-components/Section4';
 import ProductShowcase from '@/app/components/shared-components/ProductShowcase';
@@ -18,7 +17,8 @@ async function checkAndPrintSession() {
     const { data: { }, error } = await supabase.auth.getSession();
 
     if (error) {
-      console.error('Error fetching session:', error.message);
+      // Stale/invalid refresh token: clear the local session silently
+      await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
       return;
     }
   } catch (error) {
@@ -95,7 +95,6 @@ export default function HomePage() {
 
         {/* {false && } */}
 
-        {/* <Section2 /> */}
         <Section4 />
         <Section3 />
 

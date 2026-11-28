@@ -5,12 +5,15 @@ import { useEffect, useMemo, useState, useRef } from "react"
 import { useTranslations } from "next-intl"
 import { Trash2, Pencil, Loader2, Tag } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { store_id } from "@/app/lib/constants"
 // 🔽 use your supabase-backed service
 import {
   fetchDiscountCodes,
   addDiscountCode,
   deleteDiscountCodeById,
   updateDiscountCode,
+  fetchCouponsEnabled,
+  setCouponsEnabled,
 } from "@/app/lib/productService"
 
 export interface DiscountCode {
@@ -26,14 +29,26 @@ export interface DiscountCode {
 export default function AdminDiscountCodesPage() {
   const t = useTranslations("discountCodes")
 
-  // TODO: inject this properly (context, settings, router param, etc.)
-  const storeId = 8
+  const storeId = store_id
 
   const [discountCodes, setDiscountCodes] = useState<DiscountCode[]>([])
   const [loading, setLoading] = useState(false)
   const [showConfirm, setShowConfirm] = useState(false)
   const [selectedCodeId, setSelectedCodeId] = useState<string | null>(null)
   const [showAddForm, setShowAddForm] = useState(false)
+  const [featureOn, setFeatureOn] = useState(true)
+  const [featureSaving, setFeatureSaving] = useState(false)
+
+  useEffect(() => { fetchCouponsEnabled().then(setFeatureOn) }, [])
+
+  async function toggleFeature() {
+    const next = !featureOn
+    setFeatureSaving(true)
+    setFeatureOn(next)
+    const ok = await setCouponsEnabled(next)
+    if (!ok) setFeatureOn(!next)
+    setFeatureSaving(false)
+  }
 
   const [newCode, setNewCode] = useState<Omit<DiscountCode, "id" | "created_at">>({
     code: "",
@@ -191,6 +206,17 @@ export default function AdminDiscountCodesPage() {
         <Button onClick={() => setShowAddForm(true)} className="rounded-xl self-start sm:self-auto" disabled={loading}>
           {t("addNew")}
         </Button>
+      </div>
+
+      <div className={`mb-5 flex items-center justify-between gap-4 rounded-2xl border p-4 ${featureOn ? "bg-green-50 border-green-200" : "bg-gray-50 border-gray-200"}`}>
+        <div>
+          <p className="font-semibold text-gray-900">{t("feature.title")}</p>
+          <p className="text-sm text-gray-600">{featureOn ? t("feature.on") : t("feature.off")}</p>
+        </div>
+        <label className="relative inline-flex cursor-pointer items-center">
+          <input type="checkbox" className="peer sr-only" checked={featureOn} onChange={toggleFeature} disabled={featureSaving} />
+          <div className="h-7 w-12 rounded-full bg-gray-300 transition peer-checked:bg-green-600 peer-disabled:opacity-50 after:absolute after:top-0.5 after:start-0.5 after:h-6 after:w-6 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5" />
+        </label>
       </div>
 
       {showAddForm && (

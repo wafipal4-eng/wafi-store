@@ -5,7 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { fetchOrders, fetchStoreCities, updateOrderStatus } from "@/app/lib/productService";
 import { store_id, supabase } from "@/app/lib/constants";
 import { Order } from "@/app/lib/interfaces";
-import Skeleton from "@mui/material/Skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import OrderDetailsModal from "@/app/components/dashboard-components/OrderDetailsModal";
 import { Input } from "@/components/ui/input";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
@@ -123,7 +123,6 @@ export const AdminOrdersTable = () => {
 
       // Update local state
       setOrders((prev) => prev.filter((o) => String(o.id) !== String(orderId)));
-      console.log("✅ Order deleted successfully");
     } catch (err) {
       console.error("❌ Failed to delete order:", err);
       alert(t("deleteError") || "Failed to delete order. Please try again.");
@@ -188,7 +187,7 @@ export const AdminOrdersTable = () => {
         {loading ? (
           <div className="p-6 space-y-4">
             {[...Array(5)].map((_, i) => (
-              <Skeleton key={i} height={40} variant="rounded" animation="wave" />
+              <Skeleton key={i} className="h-10 w-full rounded-lg bg-gray-200" />
             ))}
           </div>
         ) : (
@@ -338,7 +337,6 @@ export const AdminOrdersTable = () => {
                                       item.amount
                                     );
                                   }
-                                  console.log("✅ Quantities restored for cancelled order");
                                 }
                               } catch (err) {
                                 console.error("❌ Failed to restore quantities:", err);

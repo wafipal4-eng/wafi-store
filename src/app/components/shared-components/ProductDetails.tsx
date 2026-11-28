@@ -100,6 +100,8 @@ const ProductDetails = ({
       ]);
       setProduct(p);
       setCities(storeCities);
+      // A single delivery city needs no choice: preselect it
+      if (storeCities.length === 1) setSelectedShippingId(String(storeCities[0].id ?? 0));
 
       if (p?.id) {
         const fetchedVariants = await fetchVariants(p.id);

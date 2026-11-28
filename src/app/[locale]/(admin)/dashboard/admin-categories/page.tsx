@@ -1,5 +1,6 @@
 'use client';
 
+import { safeStorageName } from '@/lib/utils';
 import React, { useEffect, useMemo, useState, useRef } from 'react';
 import { Trash2, Loader2, Pencil, ImagePlus, X, Check, Plus, Save } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -189,7 +190,7 @@ export default function AdminCategoriesPage() {
   async function handleImageUpload(cat: Category, file: File) {
     setUploadingImageId(String(cat.id));
     try {
-      const safeName = file.name.replace(/\s+/g, '_');
+      const safeName = safeStorageName(file.name);
       const filePath = `${store_id}/categories/${Date.now()}_${safeName}`;
 
       const { error: uploadError } = await supabase.storage

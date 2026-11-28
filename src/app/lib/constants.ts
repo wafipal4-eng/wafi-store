@@ -1,4 +1,5 @@
-export const store_id = 20;
+// Which row of the `store` table this site serves (set NEXT_PUBLIC_STORE_ID; defaults to 1).
+export const store_id = Number(process.env.NEXT_PUBLIC_STORE_ID ?? 1);
 export const name = 'WAFI';
 
 // ====================================
@@ -54,7 +55,6 @@ export const instagram = ""
 export const whatsapp = "https://wa.me/972592682212"
 
 export const whatsappTwilio = "+972592682212"
-export const admin_email = "wafipal4@gmail.com"
 
 
 // export const snapchat = "https://www.snapchat.com/add/mirashop.ps?sender_web_id=16d2f97c-9c44-4973-a151-45db95448638&device_type=ios&is_copy_url=true"
@@ -72,37 +72,17 @@ export const location_en = [
 ];
 
 
-// section2
-export const image1_section2 = "/Bayti/bathroom.avif"
-export const image2_section2 = "/Bayti/art2 copy.png"
-export const image3_section2 = "/Bayti/storage.avif"
-export const image4_section2 = "/Bayti/kitchen.webp"
-
-export const section2_text = {
-  ar: {
-    title: "تسوقي حسب النمط",
-    subtitle: "اكتشفي تشكيلتنا من العبايات المصممة بذوق",
-  },
-  en: {
-    title: "Shop by Style",
-    subtitle: "Discover our curated collection of modest elegance",
-  },
-  he: {
-    title: "קני לפי סגנון",
-    subtitle: "גלי את הקולקציה האלגנטית שלנו",
-  },
-};
 
 
 export const hero_text = {
   ar: {
-    title: "نور حجاب",
-    description: "أنتِ ما بتشتري مجرد عباية، أنتِ بتشتري قطعة صُمّمت خصيصًا من أجلك 😌✔️",
-    cta: "تسوقي الآن",
+    title: "وافي",
+    description: "جودة لا تنقص، وتنوع يوفي بكل احتياجاتك",
+    cta: "تسوق الآن",
   },
   en: {
-    title: "Nour Hijab",
-    description: "You're not just buying an abaya – you're investing in a piece tailored just for you 😌✔️.",
+    title: "Wafi",
+    description: "Quality that never falls short, variety for every need.",
     cta: "Shop Now",
   },
   he: {
@@ -151,8 +131,8 @@ export const marquee_text = {
   en: "At Wafi Store, we believe quality is the foundation. Discover products crafted and selected to meet all your needs with perfection, variety, and reliability. Because you always deserve the best.",
 };
 
-import { createClient } from "@supabase/supabase-js";
-export const supabase = createClient(
+import { createBrowserClient } from "@supabase/ssr";
+export const supabase = createBrowserClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 );

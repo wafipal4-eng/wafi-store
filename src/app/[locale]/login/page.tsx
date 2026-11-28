@@ -4,7 +4,6 @@ import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@supabase/ssr";
 import "@/app/globals.css";
-import { admin_email } from "@/app/lib/constants";
 
 const supabase = createBrowserClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -33,7 +32,8 @@ export default function LoginPage() {
             if (error) throw error;
             const user = data.user;
 
-            if (user?.email !== admin_email) {
+            const { data: isAdmin } = await supabase.rpc("is_admin");
+            if (!user || isAdmin !== true) {
                 await supabase.auth.signOut();
                 setError("You are not authorized to access this application.");
                 return;

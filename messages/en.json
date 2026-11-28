@@ -249,7 +249,18 @@
     "total": "Total",
     "options": "Options",
     "name": "Name",
-    "orderSuccess": "Order submitted successfully!"
+    "orderSuccess": "Order submitted successfully!",
+    "orderFailed": "We couldn't place your order. Please try again.",
+    "errStock": "Sorry, an item is no longer available in the requested quantity. Please review your cart.",
+    "errCoupon": "The discount code is no longer valid. Remove it and try again.",
+    "errCity": "Invalid delivery area. Please pick one from the list.",
+    "errPhone": "Invalid phone number. Please enter a valid number.",
+    "errNetwork": "The connection is slow or down. Check “My orders” before retrying so you don't order twice.",
+    "close": "Close",
+    "products": "Products",
+    "orderReceivedNote": "We received your order and will contact you soon. Keep the order number above.",
+    "sendViaWhatsApp": "Send order details via WhatsApp",
+    "waConfirmNotice": "You'll receive a confirmation message on WhatsApp at this number."
   },
   "Alert": {
     "orderFailed": "Failed to submit the order. Please try again.",
@@ -268,7 +279,8 @@
     "coupones": "Coupons",
     "productStats": "Product Statistics",
     "storeSettings": "Store Settings",
-    "cities": "Cities Management"
+    "cities": "Cities Management",
+    "changePassword": "Change Password"
   },
   "CitiesManagement": {
     "title": "Cities & Shipping",
@@ -341,7 +353,7 @@
     "revenueLast30Days": "Revenue (30d)",
     "revenueLast7Days": "Revenue (7d)",
     "outOfStock": "Out of Stock",
-    "lowStock": "Low Stock (≤5)",
+    "lowStock": "Low Stock",
     "ordersLast30Days": "Orders (Last 30 Days)",
     "revenueLast30DaysChart": "Revenue (Last 30 Days)",
     "orderStatusBreakdown": "Order Status Breakdown",
@@ -358,7 +370,6 @@
     "orderId": "Order ID",
     "id": "ID",
     "date": "Date",
-    "total": "Total",
     "status": "Status",
     "statusPending": "Pending",
     "statusShipped": "Shipped",
@@ -380,9 +391,7 @@
     "recentLogs": "Recent Logs",
     "quickActions": "Quick Actions",
     "unknownCustomer": "Unknown",
-    "lowStock": "Low Stock",
     "lowStockSubtitle": "Products needing restocking",
-    "outOfStock": "Out of Stock",
     "unitsLeft": "{count} left",
     "allStocked": "All products well-stocked",
     "orderStatus": "Order Status",
@@ -542,13 +551,14 @@
     "productCreatedSuccess": "Your product has been created and saved successfully.",
     "createAnother": "Create another product",
     "title": "Add New Product",
+    "search": "Search categories...",
     "noCategories": "No Categories",
     "basic": "Basic Info",
     "media": "Media",
     "name": "Product Name",
     "secondaryName": "الاسم الثانوي",
     "secondaryNamePlaceholder": "اسم المنتج بالإنجليزية/العبرية",
-    "description": "الوصف",
+    "description": "Description",
     "secondaryDescription": "الوصف الثانوي",
     "secondaryDescriptionPlaceholder": "תיאור המוצר באנגלית/עברית",
     "categorySecondaryName": "שם קטגוריה משני",
@@ -560,7 +570,6 @@
     "tagPlaceholder": "Add values and press enter",
     "attributeName": "Attribute name (e.g. Color, Size)",
     "add": "Add",
-    "description": "Description",
     "category": "Category",
     "selectCategory": "Select category",
     "images": "Product Images",
@@ -659,6 +668,11 @@
       "body": "Are you sure you want to delete this discount code? This action cannot be undone.",
       "cancel": "Cancel",
       "delete": "Delete"
+    },
+    "feature": {
+      "title": "Enable discount codes",
+      "on": "Feature is ON: customers see the code field in the cart.",
+      "off": "Feature is OFF: the code field is hidden and no code is accepted."
     }
   },
   "ProductStats": {
@@ -681,5 +695,27 @@
   "TopBanner": {
     "message": "Special Offer: Get 20% OFF on your first order!",
     "shopNow": "Shop Now"
+  },
+  "ChangePassword": {
+    "title": "Change password",
+    "subtitle": "Update the password for your dashboard account",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "show": "Show password",
+    "hide": "Hide password",
+    "ruleLength": "At least {min} characters",
+    "ruleMix": "Contains letters and numbers",
+    "ruleMatch": "Confirmation matches",
+    "ruleDifferent": "Different from the current password",
+    "signOutOthers": "Sign out of all other devices",
+    "submit": "Save new password",
+    "saving": "Saving...",
+    "success": "Password changed successfully",
+    "errorCurrent": "Current password is incorrect",
+    "errorSame": "The new password must be different from the current one",
+    "errorWeak": "Password is too weak, try a longer, stronger one",
+    "errorSession": "Your session expired, please sign in again",
+    "errorGeneric": "Something went wrong, please try again"
   }
 }

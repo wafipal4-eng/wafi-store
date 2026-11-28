@@ -5,15 +5,11 @@ export async function isQuantityAvailable(
     selected: Record<string, string>,
     quantity: number,
 ): Promise<boolean> {
-    console.log("productId : ", productId)
 
 
 
     const variants = await fetchVariants(String(productId));
-    console.log("variants are : ", variants)
-    console.log("selected", selected)
     if (Object.keys(selected).length === 0) {
-        console.log("No attributes selected, checking product quantity");
         const product = await fetchProduct(String(productId));
         if ((product?.quantity ?? 0) < quantity) {
             return false
@@ -80,11 +76,8 @@ export async function decrementVariantQuantity(
     quantity: number
 ): Promise<{ success: boolean; variantId?: number }> {
     const variants = await fetchVariants(String(productId));
-    console.log("variants are:", variants);
-    console.log("selected:", selected);
 
     if (Object.keys(selected).length === 0) {
-        console.log("❗ No attributes selected. Cannot update variant quantity.");
         return { success: false };
     }
 
@@ -118,7 +111,6 @@ export async function decrementVariantQuantity(
         return { success: false };
     }
 
-    console.log(`✅ Updated variant ${matchedVariant.id} to quantity ${newQuantity}`);
     return { success: true, variantId: matchedVariant.id };
 }
 
@@ -145,7 +137,6 @@ export async function incrementQuantityAfterCancellation(
             .update({ quantity: newQty })
             .eq("id", productId);
 
-        console.log(`✅ Restored product ${productId} quantity to ${newQty}`);
         return;
     }
 
@@ -176,5 +167,4 @@ export async function incrementQuantityAfterCancellation(
         return;
     }
 
-    console.log(`✅ Restored variant ${matchedVariant.id} to quantity ${newQuantity}`);
 }

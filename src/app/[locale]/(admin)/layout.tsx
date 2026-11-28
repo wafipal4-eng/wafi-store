@@ -7,6 +7,7 @@ import { getMessages } from 'next-intl/server';
 import Head from 'next/head';
 import { ReactNode } from 'react';
 import { Toaster } from "sonner";
+import { ForceLightTheme } from '@/app/components/shared-components/ThemeToggle';
 
 export default async function LocaleLayout({
   children,
@@ -25,7 +26,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-theme="light" suppressHydrationWarning>
       <Head>
         <link
           href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
@@ -35,6 +36,7 @@ export default async function LocaleLayout({
 
       <body className="bg-gray-50 text-gray-900 antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
+          <ForceLightTheme />
           <Toaster
             position="top-center"
             richColors
@@ -57,7 +59,7 @@ export default async function LocaleLayout({
               <SideBar />
 
               {/* Content */}
-              <main className="flex-1 overflow-y-auto px-2 py-6 md:p-10 bg-gray-50">
+              <main className="flex-1 overflow-y-auto px-2 pt-24 pb-6 md:p-10 bg-gray-50">
                 {children}
               </main>
             </div>

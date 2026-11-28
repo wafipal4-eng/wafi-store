@@ -363,7 +363,7 @@ export default async function PrivacyPolicyPage({
                   <div className={styles.contactBox}>
                     <p>
                       <strong>{copy.contactLabel}: </strong>
-                      <a href="mailto:wafi@matjari.com">wafi@matjari.com</a>
+                      <a href="mailto:wafipal4@gmail.com">wafipal4@gmail.com</a>
                     </p>
                     <p>{copy.contactNote}</p>
                   </div>

@@ -15,7 +15,7 @@ import {
 import { main_color } from '@/app/lib/constants';
 import ContactInfo from '@/app/components/shared-components/ContactInfo';
 import { useCart } from '@/app/context/CartContext';
-import { fetchVariants, fetchDiscountByCode, fetchStoreCities, type StoreCity } from '@/app/lib/productService';
+import { fetchVariants, validateCoupon, fetchCouponsEnabled, fetchStoreCities, type StoreCity } from '@/app/lib/productService';
 import type { DiscountCode as ApiDiscountCode } from "@/app/lib/interfaces";
 import { cdn } from '@/lib/cdn';
 import Image from 'next/image';
@@ -92,7 +92,8 @@ export default function OrderSummary() {
   const [quantityError, setQuantityError] = useState(false);
   const [failedProductName, setFailedProductName] = useState<string | null>(null);
 
-  const { cart } = useCart();
+  const { cart, clearCart } = useCart();
+  const [checking, setChecking] = useState(false);
 
   // variants cache
   const [variantsMap, setVariantsMap] = useState<Record<number, any[]>>({});
@@ -134,6 +135,8 @@ export default function OrderSummary() {
   };
 
   // coupon state
+  const [couponsEnabled, setCouponsEnabled] = useState(true);
+  useEffect(() => { fetchCouponsEnabled().then(setCouponsEnabled); }, []);
   const [couponCode, setCouponCode] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState<ApiDiscountCode | null>(null);
   const [couponError, setCouponError] = useState<string | null>(null);
@@ -187,34 +190,21 @@ export default function OrderSummary() {
 
     setCouponLoading(true);
     try {
-      const found = await fetchDiscountByCode(raw); // ✅ pass store id + code
-      if (!found) {
-        setCouponError(t('notFound'));
-        setAppliedCoupon(null);
-        return;
-      }
-      if (!found.is_active) {
-        setCouponError(t('inactive'));
-        setAppliedCoupon(null);
-        return;
-      }
-      const today = new Date();
-      const validUntil = new Date(found.valid_until);
-      validUntil.setHours(23, 59, 59, 999); // inclusive
-      if (validUntil < today) {
-        setCouponError(t('expired'));
-        setAppliedCoupon(null);
-        return;
-      }
-      // ✅ min order validation: min_value must NOT exceed the cart subtotal
-      const min = Number(found.min_value || 0);
-      if (productsTotal < min) {
+      const result = await validateCoupon(raw, productsTotal);
+      if (result.error) {
+        const key: Record<string, string> = {
+          not_found: 'notFound', inactive: 'inactive', expired: 'expired',
+          disabled: 'notFound', generic: 'genericError',
+        };
         setCouponError(
-          t('minNotMet', { value: min.toLocaleString() })
+          result.error === 'min_not_met'
+            ? t('minNotMet', { value: Number(result.min_value || 0).toLocaleString() })
+            : t(key[result.error] || 'genericError')
         );
         setAppliedCoupon(null);
         return;
       }
+      const found = result.coupon;
       setAppliedCoupon(found);
       setCouponError(null);
     } catch (e) {
@@ -225,6 +215,8 @@ export default function OrderSummary() {
       setCouponLoading(false);
     }
   };
+
+  useEffect(() => { if (!couponsEnabled) setAppliedCoupon(null); }, [couponsEnabled]);
 
   // Auto-revalidate coupon when cart subtotal changes (e.g., user removes items)
   useEffect(() => {
@@ -260,7 +252,8 @@ export default function OrderSummary() {
           <span>₪ {productsTotal.toLocaleString()}</span>
         </div>
 
-        {/* 🎟️ Coupon */}
+        {/* 🎟️ Coupon (hidden when switched off from the dashboard) */}
+        {couponsEnabled && (
         <div className="mt-3">
           <label className="block text-sm font-medium text-black mb-1 flex items-center gap-2">
             <BadgePercent className="h-4 w-4" />
@@ -320,6 +313,7 @@ export default function OrderSummary() {
             </div>
           )}
         </div>
+        )}
 
         {/* 🚚 Shipping options */}
         <div className="mt-4 flex gap-2 flex-wrap">
@@ -375,18 +369,28 @@ export default function OrderSummary() {
           className="w-full mt-5 py-2 rounded-3xl sm:rounded-4xl text-white text-sm font-medium transition hover:opacity-90"
           style={{ backgroundColor: main_color, opacity: cart.length === 0 ? 0.5 : 1 }}
           onClick={async () => {
-            const merged = mergeCartItems(cart);
-            const result = await isAllQuantitiesAvailable(merged);
-            if (!result.success) {
-              setFailedProductName(result.failedProductName);
-              setQuantityError(true);
-              return;
+            if (checking) return;
+            setChecking(true);
+            try {
+              // Quick pre-check for a friendlier message; the server re-checks stock when the order is placed.
+              // If the pre-check itself fails (network hiccup) we do NOT block the customer.
+              const result = await isAllQuantitiesAvailable(mergeCartItems(cart));
+              if (!result.success) {
+                setFailedProductName(result.failedProductName);
+                setQuantityError(true);
+                return;
+              }
+            } catch (err) {
+              console.error('Stock pre-check failed:', err);
+            } finally {
+              setChecking(false);
             }
             setQuantityError(false);
             setFailedProductName(null);
             setShowModal(true);
           }}
-          disabled={cart.length === 0}
+          disabled={cart.length === 0 || checking}
+          aria-busy={checking}
         >
           {t('complete_order')}
         </button>
@@ -461,6 +465,10 @@ export default function OrderSummary() {
               isCart={true}
               shipping={selectedShipping}
               shippingArea={selectedShippingArea}
+              onOrderPlaced={() => {
+                clearCart();
+                setShowModal(false);
+              }}
             />
           </DialogFooter>
         </DialogContent>

@@ -45,28 +45,28 @@ export default function ImageSlider({ images, currentImageUrl }: ImageSliderProp
         <div style={mainContainer}>
             <div style={sliderContainer} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
                 {/* Left Arrow */}
-                <motion.button
-                    initial={false}
+                <button
+                    type="button"
                     style={isArabic ? rightButton : leftButton}
                     className="hidden sm:flex"
                     onClick={() => setSlide(isArabic ? 1 : -1)}
                 >
                     {isArabic ? <ArrowRight /> : <ArrowLeft />}
-                </motion.button>
+                </button>
 
                 <AnimatePresence custom={direction} initial={false} mode="popLayout">
                     <Slide key={selectedIndex} src={images[selectedIndex]} direction={direction} />
                 </AnimatePresence>
 
                 {/* Right Arrow */}
-                <motion.button
-                    initial={false}
+                <button
+                    type="button"
                     style={isArabic ? leftButton : rightButton}
                     className="hidden sm:flex"
                     onClick={() => setSlide(isArabic ? -1 : 1)}
                 >
                     {isArabic ? <ArrowLeft /> : <ArrowRight />}
-                </motion.button>
+                </button>
             </div>
 
             {/* Thumbnails */}

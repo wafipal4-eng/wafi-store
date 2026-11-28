@@ -496,7 +496,6 @@ export async function fetchProductCategories(productIds: (string | number)[]) {
 
 // Delete image by image_path
 export const deleteProductImage = async (imagePath: string): Promise<boolean> => {
-  console.log("Deleting image:", imagePath);
 
   const { error } = await supabase
     .from("images")
@@ -848,7 +847,6 @@ export async function deleteProductAttributeData(productId: string) {
   if (deleteItemsErr) {
     console.error("❌ Error deleting from 'attribute_item':", deleteItemsErr.message);
   } else {
-    console.log("✅ Deleted attribute items for product:", productId);
   }
 
   // Step 2: Delete from product_attribute
@@ -867,7 +865,6 @@ export async function deleteProductAttributeData(productId: string) {
   if (deleteLinksErr) {
     console.error("❌ Error deleting from 'product_attribute':", deleteLinksErr.message);
   } else {
-    console.log("✅ Deleted product-attribute links for product:", productId);
   }
 
   // Step 3: Delete from attributes (optional: only delete ones that were linked to this product)
@@ -880,22 +877,16 @@ export async function deleteProductAttributeData(productId: string) {
     if (deleteAttrsErr) {
       console.error("❌ Error deleting from 'attributes':", deleteAttrsErr.message);
     } else {
-      console.log("✅ Deleted attributes:", attributeIds);
     }
   } else {
-    console.log("ℹ️ No attributes found to delete.");
   }
 
-  console.log("✅ Finished hard delete for product:", productId);
 }
 
 export const saveProductVariants = async (variants: DynamicVariant[]) => {
-  console.log("✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅");
-
-  console.log(variants)
 
 
-  console.log("✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅✅");
+
 
   for (const variant of variants) {
     // 🟠🟠🟠 Step 1: Insert variant row and get its real BIGINT id
@@ -947,7 +938,6 @@ export const saveProductVariants = async (variants: DynamicVariant[]) => {
   }
 };
 export const deleteProductVariants = async (productId: number) => {
-  console.log("🧹 Starting hard delete of variants for product:", productId);
 
   // Step 1: Fetch all existing variant IDs for the product
   const { data: existingVariants, error: fetchError } = await supabase
@@ -963,7 +953,6 @@ export const deleteProductVariants = async (productId: number) => {
   const variantIds = existingVariants?.map(v => v.id) || [];
 
   if (variantIds.length === 0) {
-    console.log("ℹ️ No variants found for product:", productId);
     return;
   }
 
@@ -976,7 +965,6 @@ export const deleteProductVariants = async (productId: number) => {
   if (deleteItemsError) {
     console.error("❌ Error deleting variant items:", deleteItemsError.message);
   } else {
-    console.log("✅ Deleted variant items for product:", productId);
   }
 
   // Step 3: Delete the variants themselves
@@ -988,7 +976,6 @@ export const deleteProductVariants = async (productId: number) => {
   if (deleteVariantsError) {
     console.error("❌ Error deleting variants:", deleteVariantsError.message);
   } else {
-    console.log("✅ Deleted product variants for product:", productId);
   }
 };
 
@@ -1001,9 +988,6 @@ export const updateProductVariants = async (
   productId: number,
   variants: DynamicVariant[]
 ) => {
-  console.log("🚀 updateProductVariants called with:");
-  console.log("🔹 productId:", productId);
-  console.log("🔹 variants:", variants);
 
   // 🔴 Step 1: Get all existing variant IDs for this product
   const { data: existingVariants, error: fetchError } = await supabase
@@ -1016,14 +1000,12 @@ export const updateProductVariants = async (
     return;
   }
 
-  console.log("🟢 Existing variants fetched:", existingVariants);
 
   const existingVariantIds = existingVariants?.map((v) => v.id) ?? [];
 
   // 🔴 Step 2: Delete all variant items related to those variants
   // Deleting related entries
   if (existingVariantIds.length > 0) {
-    console.log("🗑 Deleting variant items for variant IDs:", existingVariantIds);
 
     const { error: deleteItemsError } = await supabase
       .from("product_variant_items")
@@ -1032,7 +1014,6 @@ export const updateProductVariants = async (
     if (deleteItemsError) {
       console.error("❌ Failed to delete from product_variant_items:", deleteItemsError.message);
     } else {
-      console.log("✅ product_variant_items deleted successfully");
     }
 
     const { error: deleteAttrError } = await supabase
@@ -1042,7 +1023,6 @@ export const updateProductVariants = async (
     if (deleteAttrError) {
       console.error("❌ Failed to delete from product_attribute:", deleteAttrError.message);
     } else {
-      console.log("✅ product_attribute deleted successfully");
     }
 
     const { error: deleteAttrItemError } = await supabase
@@ -1052,7 +1032,6 @@ export const updateProductVariants = async (
     if (deleteAttrItemError) {
       console.error("❌ Failed to delete from attribute_item:", deleteAttrItemError.message);
     } else {
-      console.log("✅ attribute_item deleted successfully");
     }
 
     const { error: deleteVariantsError } = await supabase
@@ -1062,10 +1041,8 @@ export const updateProductVariants = async (
     if (deleteVariantsError) {
       console.error("❌ Failed to delete from product_variants:", deleteVariantsError.message);
     } else {
-      console.log("✅ product_variants deleted successfully");
     }
   } else {
-    console.log("⚠️ No existing variants found to delete");
   }
 
   // 🟢 Step 4: Insert new variants and their items
@@ -1091,7 +1068,6 @@ export const updateProductVariants = async (
       continue;
     }
 
-    console.log("✅ Inserted variant ID:", insertedVariant.id);
 
     const variant_id = insertedVariant.id;
 
@@ -1101,7 +1077,6 @@ export const updateProductVariants = async (
       attribute_item_id: Number(item.attribute_item_id),
     }));
 
-    console.log("📦 Inserting variant items:", variantItems);
 
     const { error: insertItemsError } = await supabase
       .from("product_variant_items")
@@ -1110,11 +1085,9 @@ export const updateProductVariants = async (
     if (insertItemsError) {
       console.error("❌ Error inserting variant items:", insertItemsError.message);
     } else {
-      console.log("✅ Variant items inserted successfully");
     }
   }
 
-  console.log("🎉 updateProductVariants completed!");
 };
 
 
@@ -1461,24 +1434,35 @@ export async function updateVariantImagePath(variantId: string, imagePath: strin
 }
 
 
-export async function fetchDiscountByCode(code: string): Promise<DiscountCode | null> {
-  const today = new Date().toISOString().slice(0, 10)
+export type CouponValidation =
+  | { coupon: DiscountCode; error?: undefined }
+  | { coupon?: undefined; error: 'disabled' | 'not_found' | 'inactive' | 'expired' | 'min_not_met' | 'generic'; min_value?: number }
 
-  const { data, error } = await supabase
-    .from("coupons")
-    .select("id, code, discount_value, min_value, valid_until, store_id, created_at, is_active")
-    .eq("store_id", store_id)
-    .eq("is_active", true)
-    .gte("valid_until", today)
-    .ilike("code", code.trim().toUpperCase())
-    .limit(1)
-    .maybeSingle()
-
-  if (error) {
-    console.error("fetchDiscountByCode error", error)
-    return null
+// Validated on the server (RPC validate_coupon): the coupons table is no longer publicly readable.
+export async function validateCoupon(code: string, subtotal: number): Promise<CouponValidation> {
+  const { data, error } = await supabase.rpc("validate_coupon", {
+    p_store_id: store_id,
+    p_code: code.trim(),
+    p_subtotal: subtotal,
+  })
+  if (error || !data) {
+    console.error("validateCoupon error", error?.message)
+    return { error: 'generic' }
   }
-  return data ?? null
+  if (data.error) return { error: data.error, min_value: data.min_value }
+  return { coupon: data.coupon as DiscountCode }
+}
+
+// Global on/off switch for the coupon feature (store.coupons_enabled, default true)
+export async function fetchCouponsEnabled(): Promise<boolean> {
+  const { data, error } = await supabase.from("store").select("coupons_enabled").eq("id", store_id).single()
+  if (error) return true // column missing / network: keep previous behaviour
+  return data?.coupons_enabled !== false
+}
+
+export async function setCouponsEnabled(enabled: boolean): Promise<boolean> {
+  const { error } = await supabase.from("store").update({ coupons_enabled: enabled }).eq("id", store_id)
+  return !error
 }
 
 

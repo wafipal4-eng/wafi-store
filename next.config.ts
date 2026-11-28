@@ -3,9 +3,18 @@ import createNextIntlPlugin from 'next-intl/plugin';
 import nextPWA from '@ducanh2912/next-pwa';
 import { NextConfig } from 'next';
 
+// Storage host of the connected Supabase project (next/image only loads configured hosts)
+const supabaseHost = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').hostname;
+  } catch {
+    return '';
+  }
+})();
+
 const baseConfig: NextConfig = {
   eslint: {
-    ignoreDuringBuilds: true,
+    ignoreDuringBuilds: false,
   },
   images: {
     remotePatterns: [
@@ -18,11 +27,9 @@ const baseConfig: NextConfig = {
         protocol: 'https',
         hostname: 'images.unsplash.com',
       },
-      {
-        protocol: 'https',
-        hostname: 'dzjbvfixeezykmzotrdi.supabase.co',
-        pathname: '/storage/**',
-      },
+      ...(supabaseHost
+        ? [{ protocol: 'https' as const, hostname: supabaseHost, pathname: '/storage/**' }]
+        : []),
     ],
 
     // ✅ Restrict to only the widths your design system actually uses

@@ -10,9 +10,9 @@ export const TopProducts = () => {
   const isRtl = locale === 'ar';
 
   const products = [
-    { id: 1, name: t('product1'), sales: 148, image: '/sample-product-1.jpg' },
-    { id: 2, name: t('product2'), sales: 121, image: '/sample-product-2.jpg' },
-    { id: 3, name: t('product3'), sales: 97, image: '/sample-product-3.jpg' }
+    { id: 1, name: t('product1'), sales: 148, image: '/placeholder.svg' },
+    { id: 2, name: t('product2'), sales: 121, image: '/placeholder.svg' },
+    { id: 3, name: t('product3'), sales: 97, image: '/placeholder.svg' }
   ];
 
   return (

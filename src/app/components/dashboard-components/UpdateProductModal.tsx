@@ -121,7 +121,6 @@ const UpdateProductModal: React.FC<Props> = ({ product, onClose, onSave }) => {
   const handleRemoveImage = async (url: string) => {
     const confirmed = confirm(t("confirmDeleteImage", { default: "Delete this image?" }));
     if (!confirmed) return;
-    console.log("Deleting image:", url);
     const success = await deleteProductImage(url);
     if (success) {
       setDbImages((prev) => prev.filter((img) => img !== url));

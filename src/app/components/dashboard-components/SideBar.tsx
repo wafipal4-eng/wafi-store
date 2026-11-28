@@ -73,7 +73,7 @@ export default function SideBar({
         <Link href="/dashboard" aria-label="Go to dashboard" className="inline-flex">
           <Image src={src} alt="Logo" width={160} height={50} className="object-contain h-14 w-auto" priority />
         </Link>
-        <a href="/ar" className="mt-2 text-xs text-green-600 hover:text-green-700 underline">← العودة للمتجر</a>
+        <Link href="/ar" className="mt-2 text-xs text-green-600 hover:text-green-700 underline">← العودة للمتجر</Link>
       </div>
     );
   }
@@ -102,8 +102,6 @@ export default function SideBar({
           <Menu size={20} />
         </button>
       </nav>
-      {/* Push content below mobile bar */}
-      <div className="md:hidden h-14" />
 
       {/* Mobile Drawer */}
       {isOpen && (

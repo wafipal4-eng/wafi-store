@@ -1,5 +1,6 @@
 "use client"
 
+import { safeStorageName } from "@/lib/utils"
 import { useState } from "react"
 import { Upload, X } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -146,7 +147,7 @@ export default function SingleImageUploader({ imageUrl, setImageUrl }: SingleIma
       quality: 0.80
     })
 
-    const filePath = `${store_id}/${Date.now()}_${compressed.name}`
+    const filePath = `${store_id}/${Date.now()}_${safeStorageName(compressed.name)}`
 
     const { error: uploadError } = await supabase.storage
       .from("products-images")

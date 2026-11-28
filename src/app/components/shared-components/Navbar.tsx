@@ -11,6 +11,7 @@ import SearchComponent from '@/app/components/shared-components/SearchComponent'
 import { main_color, navbarLogo, SUPPORTED_LANGUAGES } from '@/app/lib/constants';
 import { useCart } from '@/app/context/CartContext';
 import { fetchProducts } from '@/app/lib/productService';
+import ThemeToggle from '@/app/components/shared-components/ThemeToggle';
 
 const Navbar: React.FC = () => {
   const locale = useLocale();
@@ -134,6 +135,8 @@ const Navbar: React.FC = () => {
 
       {/* Right */}
       <div className="flex gap-4 items-center">
+        <ThemeToggle />
+
         <button
           className="bg-white rounded-4xl p-2"
           onClick={toggleSearch}

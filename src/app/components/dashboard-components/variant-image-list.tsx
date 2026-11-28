@@ -28,7 +28,6 @@ interface VariantImageListProps {
 
 export default function VariantImageList({ productId }: VariantImageListProps) {
     const PRODUCT_ID = String(productId);
-    console.log('Product ID:', PRODUCT_ID);
     const t = useTranslations('Variants');
     const [variants, setVariants] = useState<Variant[]>([]);
     const [selectedImages, setSelectedImages] = useState<Record<string, string>>({});

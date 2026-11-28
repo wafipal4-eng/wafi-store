@@ -16,7 +16,6 @@ export async function trackFooterLogoClick() {
         if (error) {
             console.error('Error tracking footer logo click:', error);
         } else {
-            console.log('✅ Footer logo click tracked');
         }
     } catch (err) {
         console.error('Exception tracking footer logo click:', err);

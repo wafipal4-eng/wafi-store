@@ -87,7 +87,6 @@ export async function getVisitorsToday(): Promise<number> {
             return 0;
         }
 
-        console.log(`📊 Today's visitors: ${data || 0}`);
         return data || 0;
     } catch (err) {
         console.error("Exception in getVisitorsToday:", err);
@@ -107,7 +106,6 @@ export async function getVisitorsThisWeek(): Promise<number> {
             return 0;
         }
 
-        console.log(`📊 This week's visitors: ${data || 0}`);
         return data || 0;
     } catch (err) {
         console.error("Exception in getVisitorsThisWeek:", err);
@@ -309,7 +307,6 @@ export async function trackLogoClick() {
             created_at: new Date().toISOString(),
         });
 
-        console.log("✅ Logo click tracked");
     } catch (err) {
         console.error("trackLogoClick failed:", err);
     }
